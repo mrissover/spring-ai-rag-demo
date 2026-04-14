@@ -1,0 +1,18 @@
+# Profile for fully local development with Ollama
+# Activate with: SPRING_PROFILES_ACTIVE=ollama
+
+spring:
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        model: llama3.2
+        options:
+          temperature: 0.7
+          num-predict: 2048
+      embedding:
+        model: nomic-embed-text
+
+    # Disable Anthropic when using Ollama
+    anthropic:
+      enabled: false
